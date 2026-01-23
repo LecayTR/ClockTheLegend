@@ -18,10 +18,15 @@ class MyWindow(QMainWindow):
         #variables
         #-clock-
         self.currentSize = 54
-        self.letterSpacing = "0"
+        self.letterSpacing = 0
         #-date-
         self.dateSize = 28
-        self.dateLetterSpacing = "0"
+        self.dateLetterSpacing = 0
+        #-labels-
+        self.clockLabelSize = 56
+        self.dateLabelSize = 38
+        self.clockLabelLetterSpacing = 0
+        self.dateLabelLetterSpacing = 0
         #-common-
         self.currentFontStyle = "DS-DIGIT.TTF"
         self.currentColor = "darkgreen"
@@ -71,8 +76,9 @@ class MyWindow(QMainWindow):
         self.clockLabel = QLabel("12:34:56", self.clockFrame)
         self.clockLabel.move(0, 20)
         self.clockLabel.resize(211, 61)
-        self.clockLabel.setStyleSheet("font-size:53px; color:darkgreen;")
         self.clockLabel.setAlignment(Qt.AlignCenter)
+        self.clockLabel.setStyleSheet(f"font-size:56px;color:darkgreen; background:black; letter-spacing:0px")
+        self.setFontStyle_clockLabel("DS-DIGIT.TTF" ,54)
 
         # --- Close button ---
         self.closeButton = QPushButton("X", self.clockFrame)
@@ -83,9 +89,10 @@ class MyWindow(QMainWindow):
         # --- Date label ---
         self.dateLabel = QLabel("31.12.26", self.centralwidget)
         self.dateLabel.move(250, 140)
-        self.dateLabel.resize(100, 26)
-        self.dateLabel.setStyleSheet("font-size:26px; color:darkgreen; border-radius:0px 8px 8px 0px; background-color:black;")
+        self.dateLabel.resize(110, 31)
         self.dateLabel.setAlignment(Qt.AlignCenter)
+        self.dateLabel.setStyleSheet(f"font-size:28px;color:darkgreen; border-radius:8px; background:black; letter-spacing:0px")
+        self.setFontStyle_dateLabel("DS-DIGIT.TTF" ,28)
 
         # --- Title label ---
         self.clockTheLegendLabel = QLabel("Clock the Legend", self.centralwidget)
@@ -104,7 +111,7 @@ class MyWindow(QMainWindow):
         self.radioFrame = QFrame(self.centralwidget)
         self.radioFrame.move(380, 90)
         self.radioFrame.resize(342, 250)
-        self.radioFrame.setStyleSheet("background-color:rgb(101, 67, 33); border-radius:8px;")
+        self.radioFrame.setStyleSheet("background-color:rgb(65, 44, 24); border-radius:8px;")   #101 67 33 açık kahverengi  65 49 22 koyu kahverengi
 
         self.elPsyCongroo = QLabel("El Psy Congroo",self.centralwidget)
         self.elPsyCongroo.move(580,970)
@@ -184,26 +191,50 @@ class MyWindow(QMainWindow):
         # Clock penceresi
         self.clockWin = clockWindow()
         self.dateWin = dateWindow()
+    
+    def setFontStyle_clockLabel(self, fontPath, size):
+        """Radio button ile font değiştirme"""
+        fontID = QFontDatabase.addApplicationFont(fontPath)
+        myFamily = QFontDatabase.applicationFontFamilies(fontID)[0]
+        myFont = QFont(myFamily, size)
+        self.clockLabel.setFont(myFont)
+
+    def setFontStyle_dateLabel(self, fontPath, size):
+        """Radio button ile font değiştirme"""
+        fontID = QFontDatabase.addApplicationFont(fontPath)
+        myFamily = QFontDatabase.applicationFontFamilies(fontID)[0]
+        myFont = QFont(myFamily, size)
+        self.dateLabel.setFont(myFont)
 
 
-
-    #--Style Changers
+    #--Style Changers--
     def styleChangerGoodTiming(self):
         self.currentFontStyle = "good timing bd.otf"
         #clock
         self.clockWin.setFontStyle(self.currentFontStyle ,38)
         self.currentSize = 42
-        self.letterSpacing = "-0.5"
-        self.clockWin.label.setStyleSheet(f"font-size:{self.currentSize}px;color:{self.currentColor}; font-weight:bold; background:black; letter-spacing:{self.letterSpacing}px")
-        self.clockWin.setGeometry(1200, -45, 200, 114)
-        self.clockWin.exit.move(0, 45)
+        self.letterSpacing = -0.5
+        self.clockWin.label.setStyleSheet(f"font-size:{self.currentSize}px;color:{self.currentColor}; background:black; letter-spacing:{self.letterSpacing}px")
+        self.clockWin.setGeometry(1200, -63, 200, 114)
+        self.clockWin.exit.move(0, 63)
+        self.clockWin.label.setGeometry(4, 77, 205, 40)
 
         #date
         size = 24
         self.dateWin.setDateStyle(self.currentFontStyle, size)
         self.dateSize = size
-        self.dateLetterSpacing = "0"
-        self.dateWin.label.setStyleSheet(f"font-size:{self.dateSize}px;color:{self.currentColor}; font-weight:bold; background:black; letter-spacing:{self.dateLetterSpacing}px")
+        self.dateLetterSpacing = 0
+        self.dateWin.label.setStyleSheet(f"font-size:{self.dateSize}px;color:{self.currentColor}; background:black; letter-spacing:{self.dateLetterSpacing}px")
+
+        #Labels
+        self.clockLabelSize = 42
+        self.dateLabelSize = 24
+        self.clockLabelLetterSpacing = 0
+        self.dateLabelLetterSpacing = 0
+        self.clockLabel.setStyleSheet(f"font-size:{self.clockLabelSize}px;color:{self.currentColor}; background:black; letter-spacing:{self.clockLabelLetterSpacing}px")
+        self.dateLabel.setStyleSheet(f"font-size:{self.dateLabelSize}px;color:{self.currentColor}; border-radius:8px; background:black; letter-spacing:{self.dateLabelLetterSpacing}px")
+        self.setFontStyle_clockLabel(self.currentFontStyle ,self.clockLabelSize)
+        self.setFontStyle_dateLabel(self.currentFontStyle ,self.dateLabelSize)
 
 
     def styleChangerDigital(self):
@@ -211,54 +242,85 @@ class MyWindow(QMainWindow):
         #clock
         self.clockWin.setFontStyle(self.currentFontStyle ,54)
         self.currentSize = 54
-        self.letterSpacing = "0"
-        self.clockWin.label.setStyleSheet(f"font-size:{self.currentSize}px;color:{self.currentColor}; font-weight:bold; background:black; letter-spacing:{self.letterSpacing}px")
-        self.clockWin.setGeometry(1200, -45, 200, 114)
-        self.clockWin.exit.move(0, 45)
+        self.letterSpacing = 0
+        self.clockWin.label.setStyleSheet(f"font-size:{self.currentSize}px;color:{self.currentColor}; background:black; letter-spacing:{self.letterSpacing}px")
+        self.clockWin.setGeometry(1200, -60, 200, 114)
+        self.clockWin.exit.move(0, 60)
+        self.clockWin.label.setGeometry(11, 73, 205, 40)
 
         #date
         size = 28
         self.dateWin.setDateStyle(self.currentFontStyle, size)
         self.dateSize = size
-        self.dateLetterSpacing = "1"
-        self.dateWin.label.setStyleSheet(f"font-size:{self.dateSize}px;color:{self.currentColor}; font-weight:bold; background:black; letter-spacing:{self.dateLetterSpacing}px")
+        self.dateLetterSpacing = 0
+        self.dateWin.label.setStyleSheet(f"font-size:{self.dateSize}px;color:{self.currentColor};  background:black; letter-spacing:{self.dateLetterSpacing}px")
+
+        #Labels
+        self.clockLabelSize = 56
+        self.dateLabelSize = 28
+        self.clockLabelLetterSpacing = 0
+        self.dateLabelLetterSpacing = 0
+        self.clockLabel.setStyleSheet(f"font-size:{self.clockLabelSize}px;color:{self.currentColor};background:black; letter-spacing:{self.clockLabelLetterSpacing}px")
+        self.dateLabel.setStyleSheet(f"font-size:{self.dateLabelSize}px;color:{self.currentColor};border-radius:8px; background:black; letter-spacing:{self.dateLabelLetterSpacing}px")
+        self.setFontStyle_clockLabel(self.currentFontStyle ,self.clockLabelSize)
+        self.setFontStyle_dateLabel(self.currentFontStyle ,self.dateLabelSize)
 
     def styleChangerOldNewspaper(self):
         self.currentFontStyle = "OldNewspaperTypes.ttf"
         #clock
-        self.clockWin.setFontStyle(self.currentFontStyle,48)
-        self.currentSize = 48
-        self.letterSpacing = "-1"
-        self.clockWin.label.setStyleSheet(f"font-size:{self.currentSize}px;color:{self.currentColor}; font-weight:bold; background:black; letter-spacing:{self.letterSpacing}px")
-        self.clockWin.setGeometry(1200, -48, 200, 114)
-        self.clockWin.exit.move(0, 48)
+        self.clockWin.setFontStyle(self.currentFontStyle,46)
+        self.currentSize = 46
+        self.letterSpacing = -1
+        self.clockWin.label.setStyleSheet(f"font-size:{self.currentSize}px;color:{self.currentColor}; background:black; letter-spacing:{self.letterSpacing}px")
+        self.clockWin.setGeometry(1200, -55, 200, 114)
+        self.clockWin.exit.move(0,55)
+        self.clockWin.label.setGeometry(10, 72, 205, 40)
 
         #date
         size = 24
         self.dateWin.setDateStyle(self.currentFontStyle, size)
         self.dateSize = size
-        self.dateLetterSpacing = "-1"
-        self.dateWin.label.setStyleSheet(f"font-size:{self.dateSize}px;color:{self.currentColor}; font-weight:bold; background:black; letter-spacing:{self.dateLetterSpacing}px")
+        self.dateLetterSpacing = -1
+        self.dateWin.label.setStyleSheet(f"font-size:{self.dateSize}px;color:{self.currentColor}; background:black; letter-spacing:{self.dateLetterSpacing}px")
+
+        #Labels
+        self.clockLabelSize = 46
+        self.dateLabelSize = 24
+        self.clockLabelLetterSpacing = 0
+        self.dateLabelLetterSpacing = 0
+        self.clockLabel.setStyleSheet(f"font-size:{self.clockLabelSize}px;color:{self.currentColor}; background:black; letter-spacing:{self.clockLabelLetterSpacing}px")
+        self.dateLabel.setStyleSheet(f"font-size:{self.dateLabelSize}px;color:{self.currentColor};border-radius:8px; background:black; letter-spacing:{self.dateLabelLetterSpacing}px")
+        self.setFontStyle_clockLabel(self.currentFontStyle ,self.clockLabelSize)
+        self.setFontStyle_dateLabel(self.currentFontStyle ,self.dateLabelSize)
 
     def styleChangerBigmacca(self):
         self.currentFontStyle = "bigmacca.ttf"
         #clock
-        self.clockWin.setFontStyle(self.currentFontStyle, 38)
-        self.currentSize = 38
-        self.letterSpacing = "-1"
-        self.clockWin.label.setStyleSheet(f"font-size:{self.currentSize}px;color:{self.currentColor}; font-weight:bold; background:black; letter-spacing:{self.letterSpacing}px")
-        self.clockWin.setGeometry(1200, -55, 200, 114)
-        self.clockWin.exit.move(0, 55)
+        self.clockWin.setFontStyle(self.currentFontStyle, 37)
+        self.currentSize = 37
+        self.letterSpacing = -1
+        self.clockWin.label.setStyleSheet(f"font-size:{self.currentSize}px;color:{self.currentColor}; background:black; letter-spacing:{self.letterSpacing}px")
+        self.clockWin.setGeometry(1200, -62, 200, 114)
+        self.clockWin.exit.move(0, 62)
+        self.clockWin.label.setGeometry(1, 74, 205, 40)
 
         #date
         size = 24
         self.dateWin.setDateStyle(self.currentFontStyle, size)
         self.dateWin.label.setGeometry(-5, 0, 130, 31)
         self.dateSize = size
-        self.dateLetterSpacing = "-3"
-        self.dateWin.label.setStyleSheet(f"font-size:{self.dateSize}px;color:{self.currentColor}; font-weight:bold; background:black; letter-spacing:{self.dateLetterSpacing}px")
+        self.dateLetterSpacing = -3
+        self.dateWin.label.setStyleSheet(f"font-size:{self.dateSize}px;color:{self.currentColor}; background:black; letter-spacing:{self.dateLetterSpacing}px")
 
-
+        #Labels
+        self.clockLabelSize = 37
+        self.dateLabelSize = 24
+        self.clockLabelLetterSpacing = 0
+        self.dateLabelLetterSpacing = -1
+        self.clockLabel.setStyleSheet(f"font-size:{self.clockLabelSize}px;color:{self.currentColor}; background:black; letter-spacing:{self.clockLabelLetterSpacing}px")
+        self.dateLabel.setStyleSheet(f"font-size:{self.dateLabelSize}px;color:{self.currentColor};border-radius:8px; background:black; letter-spacing:{self.dateLabelLetterSpacing}px")
+        self.setFontStyle_clockLabel(self.currentFontStyle ,self.clockLabelSize)
+        self.setFontStyle_dateLabel(self.currentFontStyle ,self.dateLabelSize)
 
 
     #--COLOR CHANGERS--
@@ -267,35 +329,43 @@ class MyWindow(QMainWindow):
 
         self.clockWin.setClockColor(self.currentColor,self.currentSize,self.letterSpacing)
         self.dateWin.setDateColor(self.currentColor,self.dateSize,self.dateLetterSpacing)
+        self.clockLabel.setStyleSheet(f"font-size:{self.clockLabelSize}px;color:{self.currentColor}; background:black; letter-spacing:{self.clockLabelLetterSpacing}px")
+        self.dateLabel.setStyleSheet(f"font-size:{self.dateLabelSize}px;color:{self.currentColor};border-radius:8px; background:black; letter-spacing:{self.dateLabelLetterSpacing}px")
 
     def colorChangerLightGreen(self):
         self.currentColor = "lightgreen"
 
         self.clockWin.setClockColor(self.currentColor,self.currentSize,self.letterSpacing)
         self.dateWin.setDateColor(self.currentColor,self.dateSize,self.dateLetterSpacing)
+        self.clockLabel.setStyleSheet(f"font-size:{self.clockLabelSize}px;color:{self.currentColor};background:black; letter-spacing:{self.clockLabelLetterSpacing}px")
+        self.dateLabel.setStyleSheet(f"font-size:{self.dateLabelSize}px;color:{self.currentColor};border-radius:8px; background:black; letter-spacing:{self.dateLabelLetterSpacing}px")
 
     def colorChangerDarkGreen(self):
         self.currentColor = "darkgreen"
 
         self.clockWin.setClockColor(self.currentColor,self.currentSize,self.letterSpacing)
         self.dateWin.setDateColor(self.currentColor,self.dateSize,self.dateLetterSpacing)
+        self.clockLabel.setStyleSheet(f"font-size:{self.clockLabelSize}px;color:{self.currentColor}; background:black; letter-spacing:{self.clockLabelLetterSpacing}px")
+        self.dateLabel.setStyleSheet(f"font-size:{self.dateLabelSize}px;color:{self.currentColor};border-radius:8px; background:black; letter-spacing:{self.dateLabelLetterSpacing}px")
        
     def colorChangerForestGreen(self):
         self.currentColor = "forestgreen"
         
         self.clockWin.setClockColor(self.currentColor,self.currentSize,self.letterSpacing)
         self.dateWin.setDateColor(self.currentColor,self.dateSize,self.dateLetterSpacing)
+        self.clockLabel.setStyleSheet(f"font-size:{self.clockLabelSize}px;color:{self.currentColor}; background:black; letter-spacing:{self.clockLabelLetterSpacing}px")
+        self.dateLabel.setStyleSheet(f"font-size:{self.dateLabelSize}px;color:{self.currentColor};border-radius:8px; background:black; letter-spacing:{self.dateLabelLetterSpacing}px")
 
 
     def clockChanger(self):
-        if self.currentColor == "bigmacca.ttf":
+        if self.currentFontStyle == "bigmacca.ttf":
+            self.clockWin.setGeometry(1200, -62, 200, 114)
+        elif self.currentFontStyle == "good timing bd.otf":
+            self.clockWin.setGeometry(1200, -63, 200, 114)
+        elif self.currentFontStyle =="OldNewspaperTypes.ttf":
             self.clockWin.setGeometry(1200, -55, 200, 114)
-        elif self.currentColor == "good timing bd.otf":
-            self.clockWin.setGeometry(1200, -45, 200, 114)
-        elif self.currentColor =="OldNewspaperTypes.ttf":
-            self.clockWin.setGeometry(1200, -45, 200, 114)
-        elif self.currentColor =="DS-DIGIT.TTF":
-            self.clockWin.setGeometry(1200, -45, 200, 114)
+        elif self.currentFontStyle =="DS-DIGIT.TTF":
+            self.clockWin.setGeometry(1200, -60, 200, 114)
 
         if not self.clockWin.isVisible():
             self.clockWin.show()
