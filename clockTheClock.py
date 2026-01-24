@@ -23,7 +23,7 @@ class clockWindow(QWidget):
         self.label1 = QLabel(self)
         self.label1.setGeometry(0, 0, 1980, 1080)
         self.label1.setStyleSheet("background:black")
-        self.label1.setAlignment(Qt.AlignHCenter)
+        # self.label1.setAlignment(Qt.AlignHCenter)
 
         self.label = QLabel(self)
         self.label.setGeometry(11, 73, 205, 40) #205 114
@@ -37,7 +37,7 @@ class clockWindow(QWidget):
         self.exit = QPushButton(self)
         self.exit.resize(200, 17)
         self.exit.move(0, 60)
-        self.exit.setStyleSheet("background:rgb(0,57,0)")
+        self.exit.setStyleSheet("background:darkgreen")
         self.exit.setText("X")
 
     def showTime(self):
@@ -58,9 +58,3 @@ class clockWindow(QWidget):
         """Radio button ile renk değiştirme"""
         self.clockColor = colorName
         self.label.setStyleSheet(f"font-size:{size}px;color:{self.clockColor};background:black; letter-spacing:{letterSpacin}px")
-    
-    # def setFontLetterSpacing(self, fontSpacing):
-    #     """Genişlik ayarı"""
-    #     self.label.setStyleSheet(f"letter-spacing:{fontSpacing}px;")
-    
-    # def setFont_StyleSizeSpacing
