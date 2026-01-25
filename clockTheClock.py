@@ -1,22 +1,26 @@
+import sys
+import os
 from PyQt5.QtWidgets import *
 from PyQt5.QtGui import *
-from PyQt5.QtCore import Qt, QTimer, QTime
+from PyQt5.QtCore import QTimer, QTime
 
 class clockWindow(QWidget):
     def __init__(self):
         super().__init__()
         self.setWindowTitle("Clock the Legend")
         self.setGeometry(1200, -60, 200, 114)
-        self.setWindowIcon(QIcon("kesif.png"))
+        self.setWindowIcon(QIcon("kesif.ico"))
+        self.setMaximumSize(200, 114)
+        self.setMinimumSize(200, 114)
 
         # Varsayılan font ve renk ve size
-        self.fontStyle = "DS-DIGIT.TTF"
+        self.fontStyle = "fonts/DS-DIGIT.TTF"
         self.clockColor = "darkgreen"
 
         self.initUI()
 
     def initUI(self):
-        fontID = QFontDatabase.addApplicationFont(self.fontStyle)
+        fontID = QFontDatabase.addApplicationFont(self.resource_path(self.fontStyle))
         myFamily = QFontDatabase.applicationFontFamilies(fontID)[0]
         myFont = QFont(myFamily, 34)
 
@@ -40,16 +44,21 @@ class clockWindow(QWidget):
         self.exit.setStyleSheet("background:darkgreen")
         self.exit.setText("X")
 
+        self.reset = QPushButton(self)
+        self.reset.setGeometry(45 ,10 , 110, 40)
+        self.reset.setStyleSheet("background:darkblue")
+        self.reset.setText("Reset")
+
     def showTime(self):
         current_time = QTime.currentTime()
         time_text = current_time.toString("hh:mm:ss")
         self.label.setText(time_text)
 
-    # 🔑 Eklenen metodlar
+    # Eklenen metodlar
     def setFontStyle(self, fontPath, size):
         """Radio button ile font değiştirme"""
         self.fontStyle = fontPath
-        fontID = QFontDatabase.addApplicationFont(self.fontStyle)
+        fontID = QFontDatabase.addApplicationFont(self.resource_path(self.fontStyle))
         myFamily = QFontDatabase.applicationFontFamilies(fontID)[0]
         myFont = QFont(myFamily, size)
         self.label.setFont(myFont)
@@ -58,3 +67,11 @@ class clockWindow(QWidget):
         """Radio button ile renk değiştirme"""
         self.clockColor = colorName
         self.label.setStyleSheet(f"font-size:{size}px;color:{self.clockColor};background:black; letter-spacing:{letterSpacin}px")
+    
+    def resource_path(self, relative_path):
+        try:
+            base_path = sys._MEIPASS  # PyInstaller exe içi
+        except Exception:
+            base_path = os.path.abspath(".")  # normal python
+
+        return os.path.join(base_path, relative_path)

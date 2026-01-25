@@ -1,4 +1,5 @@
 import sys
+import os
 from PyQt5.QtWidgets import *
 from PyQt5.QtGui import *
 from PyQt5.QtCore import Qt
@@ -13,7 +14,7 @@ class MyWindow(QMainWindow):
         self.setMaximumSize(728, 16777215)
         self.setMinimumSize(365,390)
         self.setStyleSheet("background:rgb(50, 50, 50); font-size:20px;")
-        self.setWindowIcon(QIcon("kesif.png"))
+        self.setWindowIcon(QIcon(self.resource_path("kesif.ico")))
 
         #variables
         #-clock-
@@ -30,26 +31,37 @@ class MyWindow(QMainWindow):
         self.paddingTop = 0
         self.paddingBottom = 0
         #-common-
-        self.currentFontStyle = "DS-DIGIT.TTF"
+        self.currentFontStyle = "fonts/DS-DIGIT.TTF"
         self.currentColor = "darkgreen"
 
         self.UI()
 
+        self.radioDigital.setChecked(True)
+        self.radioDark.setChecked(True)
+
+    def resource_path(self, relative_path):
+        try:
+            base_path = sys._MEIPASS  # PyInstaller exe içi
+        except Exception:
+            base_path = os.path.abspath(".")  # normal python
+
+        return os.path.join(base_path, relative_path)
+
     def UI(self): 
         # --- Fontlar ---
-        fontID=QFontDatabase.addApplicationFont("DS-DIGIT.TTF")  
+        fontID=QFontDatabase.addApplicationFont(self.resource_path("fonts/DS-DIGIT.TTF"))
         myFamily=QFontDatabase.applicationFontFamilies(fontID)[0]
         digitalFont=QFont(myFamily,54)
         
-        fontID2=QFontDatabase.addApplicationFont("OldNewspaperTypes.ttf")  
+        fontID2=QFontDatabase.addApplicationFont(self.resource_path("fonts/OldNewspaperTypes.ttf"))
         myFamily2=QFontDatabase.applicationFontFamilies(fontID2)[0]
         arcadeFont=QFont(myFamily2,48)
 
-        fontID3=QFontDatabase.addApplicationFont("bigmacca.ttf")  
+        fontID3=QFontDatabase.addApplicationFont(self.resource_path("fonts/bigmacca.ttf"))
         myFamily3=QFontDatabase.applicationFontFamilies(fontID3)[0]
         bigmaccaFont=QFont(myFamily3,31)
 
-        fontID4=QFontDatabase.addApplicationFont("good timing bd.otf")  
+        fontID4=QFontDatabase.addApplicationFont(self.resource_path("fonts/good_timing_bd.otf"))
         myFamily4=QFontDatabase.applicationFontFamilies(fontID4)[0]
         good_timingFont=QFont(myFamily4,20)
         
@@ -94,7 +106,7 @@ class MyWindow(QMainWindow):
         self.clockLabel.resize(211, 61)
         self.clockLabel.setAlignment(Qt.AlignCenter)
         self.clockLabel.setStyleSheet(f"font-size:56px;color:darkgreen; background:black; letter-spacing:0px")
-        self.setFontStyle_clockLabel("DS-DIGIT.TTF" ,54)
+        self.setFontStyle_clockLabel("fonts/DS-DIGIT.TTF" ,54)
 
         # --- Close button ---
         self.closeButton = QPushButton("X", self.clockFrame)
@@ -113,7 +125,7 @@ class MyWindow(QMainWindow):
         self.dateLabel.resize(110, 30)
         self.dateLabel.setAlignment(Qt.AlignCenter)
         self.dateLabel.setStyleSheet(f"font-size:28px;color:darkgreen; border-radius:6px; background:black; letter-spacing:0px")
-        self.setFontStyle_dateLabel("DS-DIGIT.TTF" ,28)
+        self.setFontStyle_dateLabel("fonts/DS-DIGIT.TTF" ,28)
 
         # --- Title label ---
         self.clockTheLegendLabel = QLabel("Clock the Legend", self.centralwidget)
@@ -158,7 +170,6 @@ class MyWindow(QMainWindow):
         self.radioDark.move(20, 140)
         self.radioDark.setStyleSheet("font-size:20px; color:darkgreen;")
         self.radioDark.toggled.connect(self.colorChangerDarkGreen)
-        # self.radioDark.setChecked(True)
 
         self.radioForest = QRadioButton("Forest Green", self.radioFrame)
         self.radioForest.move(20, 190)
@@ -188,7 +199,6 @@ class MyWindow(QMainWindow):
         self.radioDigital.setStyleSheet("font-size:33px; color:black;")
         self.radioDigital.setFont(digitalFont)
         self.radioDigital.toggled.connect(self.styleChangerDigital)
-        # self.radioDigital.setChecked(True)
 
         self.radioArcade = QRadioButton("Old Newspaper", self.radioFrame)
         self.radioArcade.move(160, 143)
@@ -202,7 +212,7 @@ class MyWindow(QMainWindow):
         self.radioBigmacca.setFont(bigmaccaFont)
         self.radioBigmacca.toggled.connect(self.styleChangerBigmacca)
 
-                # STYLE grubu
+        # STYLE grubu
         self.styleGroup = QButtonGroup(self)
         self.styleGroup.addButton(self.radioTiming)
         self.styleGroup.addButton(self.radioDigital)
@@ -228,6 +238,15 @@ class MyWindow(QMainWindow):
                 background-color: {self.currentColor};
             }}
             """)
+        
+        self.clockWin.reset.clicked.connect(self.resetter)
+
+
+    def resetter(self):
+        self.clockWin.setGeometry(1200, -60, 200, 114)
+        if self.dateWin.isVisible():
+            self.dateWin.setGeometry(1400,-5 ,120 ,31)
+
 
     def exitStyle(self):
         self.clockWin.exit.setStyleSheet(
@@ -253,14 +272,14 @@ class MyWindow(QMainWindow):
 
     def setFontStyle_clockLabel(self, fontPath, size):
         """Radio button ile font değiştirme"""
-        fontID = QFontDatabase.addApplicationFont(fontPath)
+        fontID = QFontDatabase.addApplicationFont(self.resource_path(fontPath))
         myFamily = QFontDatabase.applicationFontFamilies(fontID)[0]
         myFont = QFont(myFamily, size)
         self.clockLabel.setFont(myFont)
 
     def setFontStyle_dateLabel(self, fontPath, size):
         """Radio button ile font değiştirme"""
-        fontID = QFontDatabase.addApplicationFont(fontPath)
+        fontID = QFontDatabase.addApplicationFont(self.resource_path(fontPath))
         myFamily = QFontDatabase.applicationFontFamilies(fontID)[0]
         myFont = QFont(myFamily, size)
         self.dateLabel.setFont(myFont)
@@ -268,10 +287,10 @@ class MyWindow(QMainWindow):
 
     #--Style Changers--
     def styleChangerGoodTiming(self):
-        self.currentFontStyle = "good timing bd.otf"
+        self.currentFontStyle = "fonts/good_timing_bd.otf"
         #clock
         self.clockWin.setFontStyle(self.currentFontStyle ,38)
-        self.currentSize = 42
+        self.currentSize = 38
         self.letterSpacing = -0.5
         self.clockWin.label.setStyleSheet(f"font-size:{self.currentSize}px;color:{self.currentColor}; background:black; letter-spacing:{self.letterSpacing}px")
         self.clockWin.setGeometry(1200, -63, 200, 114)
@@ -297,9 +316,9 @@ class MyWindow(QMainWindow):
         self.setFontStyle_clockLabel(self.currentFontStyle ,self.clockLabelSize)
         self.setFontStyle_dateLabel(self.currentFontStyle ,self.dateLabelSize)
 
-
+   
     def styleChangerDigital(self):
-        self.currentFontStyle = "DS-DIGIT.TTF"
+        self.currentFontStyle = "fonts/DS-DIGIT.TTF"
         #clock
         self.clockWin.setFontStyle(self.currentFontStyle ,54)
         self.currentSize = 54
@@ -328,8 +347,9 @@ class MyWindow(QMainWindow):
         self.setFontStyle_clockLabel(self.currentFontStyle ,self.clockLabelSize)
         self.setFontStyle_dateLabel(self.currentFontStyle ,self.dateLabelSize)
 
+
     def styleChangerOldNewspaper(self):
-        self.currentFontStyle = "OldNewspaperTypes.ttf"
+        self.currentFontStyle = "fonts/OldNewspaperTypes.ttf"
         #clock
         self.clockWin.setFontStyle(self.currentFontStyle,46)
         self.currentSize = 46
@@ -359,7 +379,7 @@ class MyWindow(QMainWindow):
         self.setFontStyle_dateLabel(self.currentFontStyle ,self.dateLabelSize)
 
     def styleChangerBigmacca(self):
-        self.currentFontStyle = "bigmacca.ttf"
+        self.currentFontStyle = "fonts/bigmacca.ttf"
         #clock
         self.clockWin.setFontStyle(self.currentFontStyle, 37)
         self.currentSize = 37
@@ -399,7 +419,7 @@ class MyWindow(QMainWindow):
 
         self.exitStyle()
         self.closeStyle()
-
+    #----
 
     #--COLOR CHANGERS--
     def colorChangerGreen(self):
@@ -417,7 +437,7 @@ class MyWindow(QMainWindow):
     def colorChangerForestGreen(self):
         self.currentColor = "forestgreen"
         self.colorFunc()
-
+    #----
 
     def maxChanger(self):
         self.resize(728, 390)
@@ -429,15 +449,14 @@ class MyWindow(QMainWindow):
         self.clockWin.hide() 
         self.dateWin.hide()
 
-
     def clockChanger(self):
-        if self.currentFontStyle == "bigmacca.ttf":
+        if self.currentFontStyle == "fonts/bigmacca.ttf":
             self.clockWin.setGeometry(1200, -62, 200, 114)
-        elif self.currentFontStyle == "good timing bd.otf":
+        elif self.currentFontStyle == "fonts/good timing bd.otf":
             self.clockWin.setGeometry(1200, -63, 200, 114)
-        elif self.currentFontStyle =="OldNewspaperTypes.ttf":
+        elif self.currentFontStyle =="fonts/OldNewspaperTypes.ttf":
             self.clockWin.setGeometry(1200, -55, 200, 114)
-        elif self.currentFontStyle =="DS-DIGIT.TTF":
+        elif self.currentFontStyle =="fonts/DS-DIGIT.TTF":
             self.clockWin.setGeometry(1200, -60, 200, 114)
 
         if not self.clockWin.isVisible():
@@ -451,7 +470,7 @@ class MyWindow(QMainWindow):
             self.dateWin.show()
         else:
             self.dateWin.hide()
-    
+
 
 def main():
     app = QApplication(sys.argv)
